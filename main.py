@@ -40,7 +40,9 @@ SYMBOL = "CBBTC"
 START_CASH_UNITS = 1_000_000_000  # 1,000 USDC at quote_scale 6
 SLICE_NOTIONAL = 120_000_000  # $120 per slice, in quote units
 SLICES = 8  # slices bought on bars 0..7
-ROTATE_BARS = (240, 480, 720, 960, 1200)  # bars where the satellite sells
+ROTATE_EVERY_BARS = 240  # bars between satellite rotations
+ROTATE_COUNT = 5  # satellite rotations in the window
+ROTATE_BARS = tuple(ROTATE_EVERY_BARS * (i + 1) for i in range(ROTATE_COUNT))
 MAX_SLIPPAGE_BPS = 500
 MIN_NOTIONAL_UNITS = 1_000_000  # $1, the harness's minimum fill
 
